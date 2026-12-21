@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Mom! 🎄</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #0b1a2a 0%, #162e42 60%, #1f3b2c 100%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 88px 16px 60px;
+    }
+
+    /* Snowflakes */
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .flake {
+      position: absolute;
+      top: -10px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) translateX(20px); }
+    }
+
+    /* Flying Santa across the top */
+    .santa-sky {
+      position: fixed;
+      top: 12px;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 10;
+    }
+    .santa-sleigh {
+      position: absolute;
+      top: 10px;
+      left: -240px;
+      font-size: 2.2rem;
+      white-space: nowrap;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+    }
+    .santa-sleigh.fly-now {
+      animation: flyAcross 4.2s linear forwards;
+    }
+    @keyframes flyAcross {
+      0%   { left: -240px; transform: translateY(0px); }
+      25%  { transform: translateY(-6px); }
+      50%  { left: 42%; transform: translateY(2px); }
+      75%  { transform: translateY(-5px); }
+      100% { left: 115%; transform: translateY(0px); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 12px rgba(255, 215, 0, 0.35);
+    }
+    .subtitle {
+      color: #d6e4f0;
+      font-size: 1rem;
+      margin-bottom: 22px;
+    }
+
+    .stage {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+      overflow: hidden;
+    }
+
+    .elf-track {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      transition: transform 0.55s ease-in-out;
+    }
+    .elf-pulling {
+      animation: elfPull 0.65s ease;
+    }
+    @keyframes elfPull {
+      0%   { transform: translateX(0); }
+      30%  { transform: translateX(-36px) scale(1.08); }
+      65%  { transform: translateX(18px); }
+      100% { transform: translateX(0); }
+    }
+
+    .photo-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0d1f2d;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease, opacity 0.4s ease;
+    }
+    .slide-out {
+      transform: translateX(-110%);
+      opacity: 0;
+    }
+    .slide-in-prep {
+      transform: translateX(110%);
+      opacity: 0;
+      transition: none;
+    }
+    .caption {
+      margin-top: 12px;
+      font-size: 1rem;
+      color: #f5f5f5;
+      min-height: 24px;
+    }
+    .counter {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: #d6e4f0;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      gap: 10px;
+    }
+    .nav-btn {
+      flex: 1;
+      background: #2e7d32;
+      color: #fff;
+      border: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn.auto-off {
+      background: #546e7a;
+    }
+    .nav-btn.finale-ready {
+      background: linear-gradient(135deg, #d32f2f, #ff8f00);
+      box-shadow: 0 0 18px rgba(255, 193, 7, 0.5);
+    }
+
+    /* Gift Drop onto Table Finale */
+    .finale {
+      display: none;
+      margin-top: 22px;
+      background: linear-gradient(145deg, #8e0000, #c62828);
+      border: 2px solid #ffd54f;
+      border-radius: 20px;
+      padding: 26px 20px 28px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+      animation: popIn 0.5s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .drop-scene {
+      position: relative;
+      height: 185px;
+      margin: 14px auto 8px;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .table-top {
+      width: 230px;
+      height: 18px;
+      background: linear-gradient(180deg, #8d5524 0%, #5c3317 100%);
+      border-radius: 6px;
+      border-top: 3px solid #b5733a;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.45);
+      position: relative;
+      z-index: 2;
+    }
+    .table-legs {
+      width: 190px;
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+    .table-leg {
+      width: 16px;
+      height: 46px;
+      background: #4a2710;
+      border-radius: 0 0 4px 4px;
+    }
+
+    .gift-drop-wrap {
+      position: absolute;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-220px);
+      font-size: 4rem;
+      line-height: 1;
+      opacity: 0;
+      z-index: 3;
+      cursor: pointer;
+    }
+    .gift-drop-wrap.drop-animate {
+      animation: dropToTable 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes dropToTable {
+      0%   { opacity: 1; transform: translateX(-50%) translateY(-230px) rotate(-14deg); }
+      65%  { opacity: 1; transform: translateX(-50%) translateY(0px) rotate(4deg) scaleY(0.88) scaleX(1.12); }
+      80%  { opacity: 1; transform: translateX(-50%) translateY(-18px) rotate(-3deg) scale(1.02); }
+      100% { opacity: 1; transform: translateX(-50%) translateY(0px) rotate(0deg) scale(1); }
+    }
+
+    .gift-drop-wrap.open-shake {
+      animation: openPop 0.6s ease forwards;
+    }
+    @keyframes openPop {
+      0%   { transform: translateX(-50%) translateY(0px) scale(1); }
+      40%  { transform: translateX(-50%) translateY(-6px) scale(1.18) rotate(8deg); }
+      70%  { transform: translateX(-50%) translateY(-10px) scale(1.25) rotate(-8deg); }
+      100% { transform: translateX(-50%) translateY(-20px) scale(0); opacity: 0; }
+    }
+
+    .gift-amount {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #ffd54f;
+      margin: 10px 0 8px;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.4);
+    }
+    #revealContent {
+      display: none;
+      margin-top: 8px;
+      animation: popIn 0.55s ease;
+    }
+    .status-note {
+      color: #ffe0b2;
+      font-size: 0.98rem;
+      margin-top: 6px;
+      min-height: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow"></div>
+
+  <!-- Santa flying across the top -->
+  <div class="santa-sky" aria-hidden="true">
+    <div class="santa-sleigh" id="santaSleigh">🦌🦌🛷🎅✨</div>
+  </div>
+
+  <div class="container">
+    <h1>Merry Christmas, Mom! 🎄</h1>
+    <p class="subtitle">A little holiday gift made just for you</p>
+
+    <div class="stage" id="slideshowStage">
+      <div class="elf-track" id="elfTrack">🧝‍♂️ 🛷 ✨</div>
+      <div class="photo-box">
+        <img id="slideImg" src="20251129_170333.jpg" alt="Memory with Mom" />
+      </div>
+      <p class="caption" id="slideCaption"></p>
+      <p class="counter" id="slideCounter"></p>
+
+      <div class="controls">
+        <button class="nav-btn" id="prevBtn">← Prev</button>
+        <button class="nav-btn" id="autoBtn">⏸ Auto: ON (3s)</button>
+        <button class="nav-btn" id="nextBtn">Next →</button>
+      </div>
+    </div>
+
+    <div class="finale" id="finaleCard">
+      <h2>Special Delivery from Santa!</h2>
+      <p class="status-note" id="deliveryNote">Watch the sky... Santa is on his way!</p>
+
+      <div class="drop-scene" id="dropScene">
+        <div class="gift-drop-wrap" id="giftBox">🎁</div>
+        <div class="table-top"></div>
+        <div class="table-legs">
+          <div class="table-leg"></div>
+          <div class="table-leg"></div>
+        </div>
+      </div>
+
+      <div id="revealContent">
+        <div class="gift-amount">$100</div>
+        <p style="font-size:1.05rem; line-height:1.5;">
+          Thank you for everything you do, Mom. Love you so much! Merry Christmas! ❤️
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 36; i++) {
+      const f = document.createElement('div');
+      f.className = 'flake';
+      const size = Math.random() * 5 + 3;
+      f.style.width = f.style.height = size + 'px';
+      f.style.left = Math.random() * 100 + 'vw';
+      f.style.animationDuration = (Math.random() * 6 + 5) + 's';
+      f.style.animationDelay = (Math.random() * 5) + 's';
+      snow.appendChild(f);
+    }
+
+    const slides = [
+      { img: '20251129_170333.jpg', caption: 'Best mom ever ❤️' },
+      { img: '20260328_234737.jpg', caption: 'So grateful for every moment with you!' },
+      { img: '20260424_100613.jpg', caption: 'Hope this Christmas is as bright as you are ✨' },
+      { img: '20260512_193406.jpg', caption: 'Another favorite memory together' },
+      { img: '20260731_190733.jpg', caption: 'Always in my corner' },
+      { img: '20260904_122847.jpg', caption: 'Love you, Mom! Merry Christmas! ❤️' }
+    ];
+
+    let index = 0;
+    let autoPlay = true;
+    let autoTimer = null;
+    let deliveryStarted = false;
+
+    const slideImg = document.getElementById('slideImg');
+    const slideCaption = document.getElementById('slideCaption');
+    const slideCounter = document.getElementById('slideCounter');
+    const elfTrack = document.getElementById('elfTrack');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const autoBtn = document.getElementById('autoBtn');
+    const finaleCard = document.getElementById('finaleCard');
+    const santaSleigh = document.getElementById('santaSleigh');
+    const giftBox = document.getElementById('giftBox');
+    const dropScene = document.getElementById('dropScene');
+    const deliveryNote = document.getElementById('deliveryNote');
+    const revealContent = document.getElementById('revealContent');
+
+    function renderSlide() {
+      slideImg.src = slides[index].img;
+      slideCaption.textContent = slides[index].caption;
+      slideCounter.textContent = `${index + 1} / ${slides.length}`;
+      if (index === slides.length - 1) {
+        nextBtn.textContent = '🎁 Reveal Gift!';
+        nextBtn.classList.add('finale-ready');
+      } else {
+        nextBtn.textContent = 'Next →';
+        nextBtn.classList.remove('finale-ready');
+      }
+    }
+
+    function changeSlide(newIndex) {
+      elfTrack.classList.remove('elf-pulling');
+      void elfTrack.offsetWidth;
+      elfTrack.classList.add('elf-pulling');
+
+      slideImg.classList.add('slide-out');
+      setTimeout(() => {
+        index = newIndex;
+        renderSlide();
+        slideImg.classList.remove('slide-out');
+        slideImg.classList.add('slide-in-prep');
+        void slideImg.offsetWidth;
+        slideImg.classList.remove('slide-in-prep');
+      }, 320);
+    }
+
+    function startAutoTimer() {
+      stopAutoTimer();
+      autoTimer = setInterval(() => {
+        const nextIdx = (index + 1) % slides.length;
+        changeSlide(nextIdx);
+      }, 3000);
+    }
+
+    function stopAutoTimer() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    function triggerSantaDelivery() {
+      if (deliveryStarted) return;
+      deliveryStarted = true;
+
+      stopAutoTimer();
+      autoPlay = false;
+      autoBtn.textContent = '▶ Auto: OFF';
+      autoBtn.classList.add('auto-off');
+
+      finaleCard.style.display = 'block';
+      finaleCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // Restart Santa flying animation across the top
+      santaSleigh.classList.remove('fly-now');
+      void santaSleigh.offsetWidth;
+      santaSleigh.classList.add('fly-now');
+
+      // Drop gift onto the table as Santa crosses overhead
+      setTimeout(() => {
+        deliveryNote.textContent = 'Incoming delivery! 🎁';
+        giftBox.classList.add('drop-animate');
+      }, 1500);
+
+      // Automatically open the gift right after it lands
+      setTimeout(() => {
+        deliveryNote.textContent = 'Opening your gift... ✨';
+        giftBox.classList.remove('drop-animate');
+        giftBox.classList.add('open-shake');
+      }, 3100);
+
+      setTimeout(() => {
+        dropScene.style.display = 'none';
+        deliveryNote.textContent = 'Merry Christmas, Mom! 🎄';
+        revealContent.style.display = 'block';
+      }, 3700);
+    }
+
+    autoBtn.addEventListener('click', () => {
+      autoPlay = !autoPlay;
+      if (autoPlay) {
+        autoBtn.textContent = '⏸ Auto: ON (3s)';
+        autoBtn.classList.remove('auto-off');
+        startAutoTimer();
+      } else {
+        autoBtn.textContent = '▶ Auto: OFF';
+        autoBtn.classList.add('auto-off');
+        stopAutoTimer();
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      const prevIdx = (index - 1 + slides.length) % slides.length;
+      changeSlide(prevIdx);
+      if (autoPlay) startAutoTimer();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (index < slides.length - 1) {
+        changeSlide(index + 1);
+        if (autoPlay) startAutoTimer();
+      } else {
+        triggerSantaDelivery();
+      }
+    });
+
+    renderSlide();
+    startAutoTimer();
+  </script>
+</body>
+</html>
